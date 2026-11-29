@@ -6,7 +6,7 @@ import { allTalks, embedUrl, talkLabel, venue, type Talk } from '../../lib/talks
 const talks = await allTalks();
 const rendered = await Promise.all(talks.map(async (t) => ({ t, Content: (await render(t)).Content })));
 const years = [...new Set(talks.map((t) => t.data.date.slice(0, 4)))];
-const media = (t: Talk) => t.data.video ? { type: 'video', url: embedUrl(t.data.video), label: `Video of ${t.data.title}` } : t.data.slides ? { type: 'slides', url: t.data.slides, label: `Slides for ${t.data.title}` } : null;
+const media = (t: Talk) => t.data.video ? { type: 'video', url: embedUrl(t.data.video), label: `Video of ${t.data.title}` } : t.data.slides ? { type: t.data.slides.startsWith('/') ? 'slides deck' : 'slides', url: t.data.slides, label: `Slides for ${t.data.title}` } : null;
 ---
 <Base title="Talks" description="Conference talks by Shem Magnezi, with videos and slides.">
   <div class="page-head on-night"><div class="wrap"><h1>Talks</h1><p>Every talk I’ve given, with video and slides where I have them.</p></div></div>

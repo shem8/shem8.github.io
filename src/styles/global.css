@@ -216,6 +216,9 @@ details.talk[open] .talk-plus { transform: rotate(135deg); }
 .talk-media iframe { display: block; width: 100%; border: 0; }
 .talk-media.video iframe { aspect-ratio: 16 / 9; }
 .talk-media.slides iframe { aspect-ratio: 34 / 29; }
+/* Slides hosted here: a 16:9 slide plus the viewer's 44px control bar. */
+.talk-media.deck { container-type: inline-size; }
+.talk-media.deck iframe { aspect-ratio: auto; height: calc(100cqi * 9 / 16 + 44px); }
 .talk-info > :first-child { margin-top: 0; }
 .talk-info h4 { font: 800 1.4rem/1.1 var(--display); margin: 1em 0 4px; }
 .talk-info ul { margin: 6px 0 12px; padding-left: 1.1em; }

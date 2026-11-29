@@ -3,7 +3,7 @@ title: "I Have a Full-Time Job. My Side Projects Don’t"
 date: "2026-11-30"
 event: "Reversim Summit 2026"
 location: "Israel"
-slides: "/slides/side-projects-reversim-2026.pdf"
+slides: "/slides/side-projects-reversim-2026/"
 ---
 
 There has never been a better time to build something on the side. AI has dramatically lowered the cost of turning an idea into a real product, and suddenly everyone is trying. But when you already have a full-time job, building is only half the challenge - the real constraint is your attention.

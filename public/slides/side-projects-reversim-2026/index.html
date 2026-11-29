@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Have a Full-Time Job. My Side Projects Don’t: slides | Shem Magnezi</title>
+<link rel="canonical" href="https://blog.shem.dev/talks/">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #15171d; --bar: #0e1014; --fg: #f3efe8; --dim: #9a9cab; --accent: #f08a5d; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font: 14px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; overflow: hidden; }
+  .stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .stage img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; aspect-ratio: 16 / 9; }
+  /* Invisible halves of the slide: left goes back, right goes forward. */
+  .half { position: absolute; top: 0; bottom: 0; width: 50%; border: 0; background: none; padding: 0; cursor: pointer; }
+  .half.prev { left: 0; cursor: w-resize; }
+  .half.next { right: 0; cursor: e-resize; }
+  .bar { flex: none; height: 44px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: var(--bar); }
+  .bar button, .bar a { display: inline-flex; align-items: center; justify-content: center; height: 32px; min-width: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--fg); font: inherit; text-decoration: none; cursor: pointer; }
+  .bar button:hover, .bar a:hover { background: #ffffff14; }
+  .bar button:disabled { color: #ffffff40; cursor: default; background: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .count { min-width: 64px; text-align: center; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .count b { color: var(--fg); font-weight: 600; }
+  .progress { flex: 1; height: 3px; margin: 0 8px; background: #ffffff1a; border-radius: 2px; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: var(--accent); transition: width 0.2s; }
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 420px) { .progress { display: none; } .bar { justify-content: space-between; } }
+  @media (prefers-reduced-motion: reduce) { .progress i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <img id="slide" src="01.webp" alt="" width="1600" height="900">
+  <button class="half prev" tabindex="-1" aria-hidden="true"></button>
+  <button class="half next" tabindex="-1" aria-hidden="true"></button>
+</div>
+<div class="bar">
+  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <span class="count" aria-live="polite"><b id="n">1</b> / <span id="total"></span></span>
+  <button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <a href="../side-projects-reversim-2026.pdf" target="_blank" rel="noopener" aria-label="Download PDF" title="Download PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+  <button id="full" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<script>
+  // Slide titles, used as the image's description for screen readers.
+  const titles = ["I have a full-time job. My side projects don’t.", "Shem Magnezi, Senior Staff Engineer at Lemonade", "Coding agents made everyone a builder", "…so everyone thinks they’ll make millions on the side", "Please don’t quit your day job", "Late night at the laptop", "The struggle is real", "But you still need to build", "20+ side projects in 2 years of nights and weekends", "My stack", "1: Frame", "I asked my agent to make me money", "Three products. $0.", "So I solved my own problems", "AI’s fix: a politer scraper", "No scraper at all", "Fine on paper. Wrong on a real pitch.", "So I went to the pitch", "Lesson 1: AI goes generic. You go specific.", "2: Build", "Months on WhatsApp. Nobody came.", "A landing page in an hour", "The Friday-night crash", "$4.99 for nothing", "Lesson 2: Ship fast, but protect the most crucial flows", "3: Distribute", "Every door is closed by default", "A bot to get attention", "Crowded and pricey. So I went offline.", "Reddit: a fan talking to fans", "Lesson 3: Distribution is the hard (and expensive) part", "4: Run", "Delegate the work", "A back office in your pocket", "Automate what repeats", "Lesson 4: Build the machine, not just the product", "So, what did I learn?", "The four lessons", "No millions. But… skills, life, work", "Some revenue. Way more value.", "The real win was never the money. It’s the skills you pick up along the way.", "Your turn: go build something", "Thank you! Questions?"];
+  const total = titles.length;
+  const file = (i) => String(i + 1).padStart(2, '0') + '.webp';
+  const img = document.getElementById('slide');
+  let i = 0;
+  try { const h = parseInt(location.hash.slice(1), 10); if (h >= 1 && h <= total) i = h - 1; } catch (e) {}
+  document.getElementById('total').textContent = total;
+  function show(k) {
+    i = Math.max(0, Math.min(total - 1, k));
+    img.src = file(i);
+    img.alt = `Slide ${i + 1}: ${titles[i]}`;
+    document.getElementById('n').textContent = i + 1;
+    document.getElementById('bar').style.width = ((i + 1) / total * 100) + '%';
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === total - 1;
+    history.replaceState(null, '', '#' + (i + 1));
+    // Load the next slides ahead so moving forward is instant.
+    for (const j of [i + 1, i + 2]) if (j < total) new Image().src = file(j);
+  }
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.querySelector('.half.prev').onclick = () => show(i - 1);
+  document.querySelector('.half.next').onclick = () => show(i + 1);
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(total - 1);
+  });
+  let x0 = null;
+  addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  const full = document.getElementById('full');
+  if (!document.fullscreenEnabled) full.hidden = true;
+  full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  show(i);
+</script>
+</body>
+</html>
