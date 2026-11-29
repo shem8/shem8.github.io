@@ -31,7 +31,7 @@ const talks = defineCollection({
     event: z.string().optional(),
     location: z.string().optional(),
     video: z.string().url().optional(),
-    slides: z.string().url().optional(),
+    slides: z.union([z.string().url(), z.string().regex(/^\/.+/, 'Use a full URL or a path under public/, like /slides/talk.pdf')]).optional(),
     pinned: z.number().optional(),
   }),
 });
